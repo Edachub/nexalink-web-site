@@ -6,11 +6,18 @@
  * Each scene only animates while it is on screen.
  */
 
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from "react";
 import { AnimatePresence, motion, useInView, useReducedMotion } from "framer-motion";
 import type { SceneName } from "@/config/content";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
+
+/**
+ * True inside a scaled device mockup (laptop/phone): the scene keeps its
+ * desktop layout there, because the page's screen-size breakpoints say
+ * nothing about the size it is drawn at.
+ */
+export const FixedLayout = createContext(false);
 
 /** A counter that ticks every `ms` while the element is on screen. */
 function useTick(ms: number): [React.RefObject<HTMLDivElement>, number] {
@@ -503,6 +510,7 @@ function Workspace() {
 
 function Dashboard() {
   const [ref, tick] = useTick(1600);
+  const fixed = useContext(FixedLayout);
   const kpis = [
     { k: "Open orders", v: 38 + (tick % 4) },
     { k: "Due this week", v: 12 + (tick % 3) },
@@ -513,14 +521,13 @@ function Dashboard() {
   const pct = 62 + (tick % 5) * 5;
   return (
     <div ref={ref} className="grid gap-2">
-      <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+      <div className={`grid gap-2 ${fixed ? "grid-cols-4" : "grid-cols-2 sm:grid-cols-4"}`}>
         {kpis.map((x) => (
           <Card key={x.k} className="!p-2.5">
-            <AnimatePresence mode="wait">
-              <motion.div key={x.v} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} className="font-display text-xl font-semibold text-white">
-                {x.v}
-              </motion.div>
-            </AnimatePresence>
+            {/* re-keyed so each new value rises in; no exit step, so the number is never blank */}
+            <motion.div key={x.v} initial={{ opacity: 0.2, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.35 }} className="font-display text-xl font-semibold text-white">
+              {x.v}
+            </motion.div>
             <div className="text-[10px] text-white/45">{x.k}</div>
           </Card>
         ))}

@@ -35,7 +35,7 @@ npm run start
 |---|---|
 | Contact details (email, phone, address, website, socials) | `src/config/site.ts` — replace every value marked `TODO` |
 | Company / product name, tagline, canonical URL | `src/config/site.ts` |
-| Modules, the 12-step flow, "What's new" updates, In-action steps, platform points, stats | `src/config/content.ts` |
+| Modules, the 11-step flow, "What's new" updates, In-action steps, platform points, stats | `src/config/content.ts` |
 | Animated product scenes (demo data) | `src/components/scenes.tsx` |
 | Logos (NexaLink, EDAC) | `public/images/`, sizes in `src/config/site.ts` (`logos`) |
 | SEO metadata, Open Graph, keywords | `src/app/layout.tsx` |
@@ -52,6 +52,30 @@ npm run start
 4. `npm run build` should pass with no errors.
 
 ---
+
+## Demo-request form (e-mail)
+
+The form in the Contact section posts to `src/app/api/contact/route.ts`, which e-mails the
+enquiry through your own mail server (SMTP) using nodemailer. Every "Request a demo" button
+scrolls to the form (`#demo`) and puts the cursor in the first field.
+
+It sends nothing until these environment variables are set on the host
+(copy `.env.example` to `.env.local` for local testing; never commit real values):
+
+| Variable | Meaning |
+|---|---|
+| `SMTP_HOST` | mail server, e.g. `smtp.zoho.in`, `smtp.gmail.com` |
+| `SMTP_PORT` | `587` (default, STARTTLS) or `465` (SSL) |
+| `SMTP_SECURE` | `true` only for port 465 |
+| `SMTP_USER` / `SMTP_PASS` | mailbox login (use an app password where the provider requires one) |
+| `CONTACT_TO` | who receives enquiries; several allowed, comma separated |
+| `CONTACT_FROM` | sender shown on the mail; defaults to `SMTP_USER` |
+
+Until then (or if sending fails) the form shows "Send these details by e-mail instead", a
+pre-filled e-mail to the first address in `site.contact.emails`, so no enquiry is lost.
+Basic spam protection is built in: a hidden trap field, length limits, and at most 5
+requests per 10 minutes from one address. The form needs a Node host (Vercel or
+`npm run start`); a purely static export cannot run it.
 
 ## Brochure (downloadable PDF)
 
@@ -90,7 +114,7 @@ src/
     SmoothScroll.tsx  # Lenis smooth scrolling + scroll progress bar
     Reveal.tsx        # fade/rise reveal, word-by-word headlines, count-up numbers
     scenes.tsx        # animated product scenes + app window frame
-    Nav, Hero, Flow (marquee + scroll-driven 12-step flow), Modules,
+    Nav, Hero, Flow (marquee + scroll-driven 11-step flow), Modules,
     Showcase (pinned "in action" screens), Updates, Platform, Brochure,
     BrochureFan, About, Contact (with footer), Icons, JsonLd
   config/

@@ -76,7 +76,7 @@ export function Nav() {
             </svg>
             Brochure
           </a>
-          <a href="#contact" className="btn-signal hidden !py-2.5 sm:inline-flex">
+          <a href="#demo" className="btn-signal hidden !py-2.5 sm:inline-flex">
             Request a demo
           </a>
           <button
@@ -117,7 +117,7 @@ export function Nav() {
               <a href={site.brochure.href} download={site.brochure.fileName} className="btn-line border-white/20 text-white">
                 Download brochure
               </a>
-              <a href="#contact" onClick={() => setOpen(false)} className="btn-signal">
+              <a href="#demo" onClick={() => setOpen(false)} className="btn-signal">
                 Request a demo
               </a>
             </div>

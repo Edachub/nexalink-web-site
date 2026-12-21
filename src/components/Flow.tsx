@@ -26,7 +26,7 @@ export function Marquee() {
   );
 }
 
-// 12 stations laid out as a snake: 4 per row, 3 rows, in a 1200 x 540 drawing.
+// Up to 12 stations laid out as a snake: 4 per row, 3 rows, in a 1200 x 540 drawing.
 const XS = [150, 450, 750, 1050];
 const YS = [90, 270, 450];
 const POINTS = flow.map((_, i) => {
@@ -34,7 +34,8 @@ const POINTS = flow.map((_, i) => {
   const col = i % 4;
   return { x: row % 2 === 0 ? XS[col] : XS[3 - col], y: YS[row] };
 });
-const PATH = "M150 90 H1050 C1160 90 1160 270 1050 270 H150 C40 270 40 450 150 450 H1050";
+// The line ends at the last station (the third row may be shorter than four).
+const PATH = `M150 90 H1050 C1160 90 1160 270 1050 270 H150 C40 270 40 450 150 450 H${POINTS[POINTS.length - 1].x}`;
 
 function FlowDiagram() {
   const ref = useRef<HTMLDivElement>(null);

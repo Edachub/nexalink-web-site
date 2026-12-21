@@ -2,6 +2,7 @@ import { field, site } from "@/config/site";
 import { Icon } from "./Icons";
 import { Reveal } from "./Reveal";
 import { Logo } from "./Nav";
+import { DemoForm } from "./DemoForm";
 
 type Item = { value: string; href?: string; external?: boolean };
 
@@ -16,12 +17,12 @@ function Row({ label, items }: { label: string; items: Item[] }) {
               key={it.value}
               href={it.href}
               {...(it.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-              className="text-lg text-white transition-colors hover:text-signal-400 sm:text-xl"
+              className="text-lg text-white transition-colors hover:text-signal-400"
             >
               {it.value}
             </a>
           ) : (
-            <span key={it.value} className="text-lg text-white/80 sm:text-xl">
+            <span key={it.value} className="text-lg text-white/80">
               {it.value}
             </span>
           )
@@ -42,13 +43,13 @@ export function Contact() {
     <section id="contact" className="sheet z-[60] overflow-hidden bg-ink pb-10 pt-24 text-white sm:pt-32">
       <div aria-hidden className="pointer-events-none absolute -left-40 top-0 h-[560px] w-[560px] rounded-full bg-signal-500/15 blur-[150px]" />
       <div className="container-content relative">
-        <div className="grid gap-16 lg:grid-cols-[1.1fr_0.9fr]">
+        <div className="grid gap-14 lg:grid-cols-[0.95fr_1.05fr] lg:gap-16">
           <div>
             <Reveal>
               <span className="label text-signal-400">08 · Contact</span>
             </Reveal>
             <Reveal delay={0.05}>
-              <h2 className="mt-5 text-5xl font-semibold leading-[0.98] sm:text-7xl">
+              <h2 className="mt-5 text-5xl font-semibold leading-[0.98] sm:text-6xl">
                 See it run on <span className="text-signal-500">your</span> factory.
               </h2>
             </Reveal>
@@ -58,37 +59,37 @@ export function Contact() {
               </p>
             </Reveal>
             <Reveal delay={0.18}>
-              <div className="mt-9 flex flex-wrap gap-3">
-                {emails.length > 0 && (
-                  <a href={`mailto:${emails[0]}?subject=NexaLink%20ERP%20demo`} className="btn-signal">
-                    <Icon name="mail" className="h-4 w-4" />
-                    Request a demo
-                  </a>
-                )}
+              <div className="mt-8">
                 <a href={site.brochure.href} download={site.brochure.fileName} className="btn-line border-white/20 text-white hover:border-white/50 hover:bg-white/5">
+                  <Icon name="document" className="h-4 w-4" />
                   Download brochure
                 </a>
               </div>
             </Reveal>
+            <Reveal delay={0.22}>
+              <div className="mt-10">
+                {/* Placeholder ("TODO:") values in src/config/site.ts are never shown. */}
+                {emails.length > 0 && <Row label="E-mail" items={emails.map((e) => ({ value: e, href: `mailto:${e}` }))} />}
+                {phones.length > 0 && <Row label="Phone" items={phones.map((p) => ({ value: p, href: `tel:${p.replace(/\s+/g, "")}` }))} />}
+                {!website.pending && <Row label="Web" items={[{ value: website.value.replace(/^https?:\/\//, ""), href: website.value, external: true }]} />}
+                {!address.pending && <Row label="Office" items={[{ value: address.value }]} />}
+                <Row label="Hours" items={[{ value: site.contact.hours }]} />
+                {socials.length > 0 && (
+                  <div className="flex flex-wrap gap-2 border-t border-white/10 pt-5">
+                    {socials.map((s) => (
+                      <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer" className="rounded-full border border-white/15 px-4 py-2 text-xs text-white/80 transition-colors hover:border-signal-500 hover:text-white">
+                        {s.label}
+                      </a>
+                    ))}
+                  </div>
+                )}
+              </div>
+            </Reveal>
           </div>
 
-          <Reveal delay={0.15}>
-            <div className="lg:pt-14">
-              {/* Placeholder ("TODO:") values in src/config/site.ts are never shown. */}
-              {emails.length > 0 && <Row label="E-mail" items={emails.map((e) => ({ value: e, href: `mailto:${e}` }))} />}
-              {phones.length > 0 && <Row label="Phone" items={phones.map((p) => ({ value: p, href: `tel:${p.replace(/\s+/g, "")}` }))} />}
-              {!website.pending && <Row label="Web" items={[{ value: website.value.replace(/^https?:\/\//, ""), href: website.value, external: true }]} />}
-              {!address.pending && <Row label="Office" items={[{ value: address.value }]} />}
-              <Row label="Hours" items={[{ value: site.contact.hours }]} />
-              {socials.length > 0 && (
-                <div className="flex flex-wrap gap-2 border-t border-white/10 pt-5">
-                  {socials.map((s) => (
-                    <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer" className="rounded-full border border-white/15 px-4 py-2 text-xs text-white/80 transition-colors hover:border-signal-500 hover:text-white">
-                      {s.label}
-                    </a>
-                  ))}
-                </div>
-              )}
+          <Reveal delay={0.1} y={40}>
+            <div className="lg:pt-10">
+              <DemoForm mailTo={emails[0]} />
             </div>
           </Reveal>
         </div>

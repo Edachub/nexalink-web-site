@@ -201,9 +201,8 @@ export const flow: { step: string; module: string; doc: string; detail: string }
   { step: "Goods receipt", module: "Stores", doc: "GR-1206", detail: "Received with charges, held for inspection." },
   { step: "Job card & production", module: "Manufacturing", doc: "JC-2045", detail: "Released with its own BOM; output and machine time logged hourly." },
   { step: "Final inspection", module: "Quality", doc: "CoC-0412", detail: "Passed with a certificate of conformance." },
-  { step: "Dispatch", module: "Stores", doc: "DC-0675", detail: "Delivery challan and shipping clearance." },
-  { step: "Invoice", module: "Accounts", doc: "INV-2412", detail: "Billed against the dispatch, with GST." },
-  { step: "Payment & ledger", module: "Accounts", doc: "RCP-0907", detail: "Collected, posted and passed to Tally." },
+  { step: "Invoice", module: "Accounts", doc: "INV-2412", detail: "Raised with GST and posted to the ledger." },
+  { step: "Dispatch", module: "Stores", doc: "DC-0675", detail: "Delivery challan and shipping clearance, sent with the invoice." },
 ];
 
 /** Recent releases. Newest first. */

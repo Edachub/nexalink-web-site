@@ -168,7 +168,7 @@ export function Hero() {
 
           <Reveal delay={0.55}>
             <div className="mt-9 flex flex-wrap gap-3">
-              <a href="#contact" className="btn-signal">
+              <a href="#demo" className="btn-signal">
                 Request a demo
                 <svg viewBox="0 0 20 20" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round"><path d="M4 10h12m-5-5 5 5-5 5" /></svg>
               </a>

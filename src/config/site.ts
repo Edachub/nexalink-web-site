@@ -42,7 +42,7 @@ export const site = {
     emails: ["bdg1@edacmultitech.com", "bdg2@edacmultitech.com"],
     phones: ["+91 63668 32927", "+91 63669 83015", "+91 63668 32921"],
     address: "TODO: EDAC Multitech, street, city, state, PIN, India",
-    hours: "Mon - Sat, 9:30 AM - 6:30 PM IST",
+    hours: "Mon - Sat, 9:30 AM - 5:30 PM IST",
     website: "https://new.edacmultitech.com",
     socials: [
       { label: "LinkedIn", href: "TODO: https://www.linkedin.com/company/edacmultitech" },
