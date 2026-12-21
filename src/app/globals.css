@@ -1,0 +1,103 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html {
+    position: relative; /* lets scroll-linked animations measure from the page */
+    scroll-padding-top: 96px;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  /* Lenis drives scrolling; native smooth scrolling would fight it. */
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+  .lenis.lenis-stopped {
+    overflow: hidden;
+  }
+
+  body {
+    background-color: theme("colors.paper.DEFAULT");
+    color: theme("colors.ink.DEFAULT");
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: theme("colors.signal.500");
+    color: white;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: theme("fontFamily.display");
+    letter-spacing: -0.03em;
+  }
+}
+
+@layer components {
+  .container-content {
+    @apply mx-auto w-full max-w-content px-5 sm:px-8;
+  }
+
+  /* Small monospace label: "01 / MODULES" */
+  .label {
+    @apply font-mono text-[11px] font-medium uppercase tracking-[0.18em];
+  }
+
+  .btn-signal {
+    @apply relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-full bg-signal-500 px-6 py-3 text-sm font-semibold text-white transition-[transform,background-color,box-shadow] duration-300 hover:-translate-y-0.5 hover:bg-signal-600 hover:shadow-[0_12px_30px_-10px_rgba(255,91,31,0.7)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal-500;
+  }
+
+  .btn-line {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border px-6 py-3 text-sm font-semibold transition-[transform,background-color,border-color,color] duration-300 hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal-500;
+  }
+
+  .section-title {
+    @apply text-4xl font-semibold leading-[1.02] sm:text-5xl lg:text-6xl;
+  }
+
+  /* Blueprint grid used behind hero and dark sections. */
+  .blueprint {
+    background-image: linear-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+  .blueprint-light {
+    background-image: linear-gradient(rgba(13, 16, 21, 0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(13, 16, 21, 0.06) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+
+  /* A section that slides over the previous one like a sheet of paper. */
+  .sheet {
+    @apply relative -mt-10 rounded-t-[40px] sm:-mt-14 sm:rounded-t-[56px];
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
