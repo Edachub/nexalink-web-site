@@ -1,10 +1,9 @@
 /**
  * Single source of truth for site-wide details.
  * ---------------------------------------------------------------------------
- * TODO: Replace every value marked `TODO` with real EDAC Multitech details
- * before going live. Nothing else in the codebase needs editing for contact
- * info - it all reads from here (the brochure too: run `npm run brochure`
- * again after changing these).
+ * Values marked `TODO:` are placeholders: they are hidden on the page until
+ * replaced. Nothing else in the codebase needs editing for contact info - it
+ * all reads from here.
  */
 
 export const site = {
@@ -19,23 +18,32 @@ export const site = {
 
   founder: {
     name: "EDAC Multitech",
+    legalName: "EDAC Multitech Pvt Ltd",
     blurb:
-      "NexaLink ERP is designed, built and supported by EDAC Multitech - a team that combines hands-on manufacturing experience with modern software engineering, so the ERP fits the way factories actually run.",
+      "NexaLink is a product of EDAC Multitech Pvt Ltd - an ERP for manufacture, trading, wholesale and distribution, and engineering. It connects sales, purchase, stores, production, quality and accounts on one live platform, so every department works from the same facts.",
     // TODO: set real founder company URL if different from site.url
     url: "https://www.edacmultitech.com",
   },
 
+  /** The brochure PDF and page previews (rendered from the PDF) in public/brochure/. */
   brochure: {
-    href: "/brochure/NexaLink-ERP-Brochure.pdf",
-    fileName: "NexaLink-ERP-Brochure.pdf",
+    href: "/brochure/NexaLink-Brochure.pdf",
+    fileName: "NexaLink-Brochure.pdf",
+    pages: ["/brochure/page-1.webp", "/brochure/page-2.webp", "/brochure/page-3.webp", "/brochure/page-4.webp"],
+  },
+
+  logos: {
+    nexalink: { src: "/images/nexalink-logo.png", width: 767, height: 226 },
+    edac: { src: "/images/edac-logo.jpg", width: 166, height: 147 },
   },
 
   contact: {
-    email: "TODO: info@edacmultitech.com",
-    phone: "TODO: +91 00000 00000",
+    // From the NexaLink brochure.
+    emails: ["bdg1@edacmultitech.com", "bdg2@edacmultitech.com"],
+    phones: ["+91 63668 32927", "+91 63669 83015", "+91 63668 32921"],
     address: "TODO: EDAC Multitech, street, city, state, PIN, India",
     hours: "Mon - Sat, 9:30 AM - 6:30 PM IST",
-    website: "TODO: https://www.edacmultitech.com",
+    website: "https://new.edacmultitech.com",
     socials: [
       { label: "LinkedIn", href: "TODO: https://www.linkedin.com/company/edacmultitech" },
       { label: "YouTube", href: "TODO: https://www.youtube.com/@edacmultitech" },

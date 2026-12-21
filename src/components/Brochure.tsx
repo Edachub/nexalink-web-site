@@ -34,7 +34,7 @@ export function Brochure() {
           </Reveal>
           <Reveal delay={0.12}>
             <p className="mt-6 max-w-lg text-lg leading-relaxed text-white/60">
-              Every module, the connected flow, what&apos;s new and how it runs - in one printable PDF to share with your management, production and accounts teams.
+              One flow for every department, everything inside each module, 60+ standard reports and what&apos;s new - in one printable PDF to share with your management, production and accounts teams.
             </p>
           </Reveal>
           <Reveal delay={0.2}>
@@ -54,7 +54,7 @@ export function Brochure() {
           </Reveal>
         </div>
         <Reveal delay={0.15} y={50}>
-          <BrochureFan href={site.brochure.href} fileName={site.brochure.fileName} />
+          <BrochureFan href={site.brochure.href} fileName={site.brochure.fileName} pages={site.brochure.pages} />
         </Reveal>
       </div>
     </section>

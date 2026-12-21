@@ -1,22 +1,16 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
 import { site } from "@/config/site";
 
-export function Logo({ dark = true }: { dark?: boolean }) {
+/** The NexaLink wordmark on a white chip (the logo's blues need a light background). */
+export function Logo({ className = "" }: { className?: string }) {
+  const l = site.logos.nexalink;
   return (
-    <span className="flex items-center gap-2.5">
-      <span className="relative grid h-9 w-9 place-items-center overflow-hidden rounded-xl bg-signal-500 text-white">
-        <svg viewBox="0 0 24 24" className="relative h-5 w-5" fill="none" stroke="currentColor" strokeWidth={2.2} strokeLinecap="round" strokeLinejoin="round">
-          <path d="M5 6h9a4 4 0 0 1 0 8H8a4 4 0 0 0 0 8h11" />
-          <circle cx="5" cy="6" r="1.6" fill="currentColor" />
-        </svg>
-        <span className="absolute inset-y-0 left-0 w-1/3 animate-sweep bg-white/25 blur-sm" />
-      </span>
-      <span className={`font-display text-lg font-semibold tracking-tight ${dark ? "text-white" : "text-ink"}`}>
-        NexaLink<span className="text-signal-500">.</span>
-      </span>
+    <span className={`inline-flex items-center rounded-xl bg-white px-3 py-1.5 shadow-sm ${className}`}>
+      <Image src={l.src} alt={`${site.name} logo`} width={l.width} height={l.height} priority className="h-6 w-auto sm:h-7" />
     </span>
   );
 }

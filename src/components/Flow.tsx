@@ -1,8 +1,10 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { AnimatePresence, motion, useMotionValueEvent, useScroll, useSpring, useTransform } from "framer-motion";
+import { motion, useMotionValueEvent, useScroll, useSpring, useTransform } from "framer-motion";
+import Image from "next/image";
 import { flow, marquee } from "@/config/content";
+import { site } from "@/config/site";
 import { Reveal, WordReveal } from "./Reveal";
 
 /** Endless ribbon of the documents NexaLink produces. */
@@ -46,7 +48,6 @@ function FlowDiagram() {
   });
 
   const step = flow[active];
-  const pt = POINTS[active];
 
   return (
     <div ref={ref} className="relative hidden h-[340vh] lg:block">
@@ -65,8 +66,9 @@ function FlowDiagram() {
 
           {POINTS.map((p, i) => (
             <div key={flow[i].step} className="absolute -translate-x-1/2 -translate-y-1/2" style={{ left: `${(p.x / 1200) * 100}%`, top: `${(p.y / 540) * 100}%` }}>
+              {i === active && <span aria-hidden className="absolute inset-0 animate-ping rounded-full bg-signal-500/30" />}
               <motion.div
-                className="grid h-11 w-11 place-items-center rounded-full border-2 font-mono text-[11px] font-semibold"
+                className="relative grid h-11 w-11 place-items-center rounded-full border-2 font-mono text-[11px] font-semibold"
                 animate={{
                   borderColor: i <= active ? "#ff5b1f" : "#d9d3c5",
                   backgroundColor: i < active ? "#ff5b1f" : "#f3f1ec",
@@ -84,40 +86,38 @@ function FlowDiagram() {
             </div>
           ))}
 
-          {/* The order itself, travelling the line. Sits beside the station
-              (left of it on the right half) so it never covers another row. */}
-          <motion.div
-            className="pointer-events-none absolute z-10 h-0 w-0"
-            animate={{ left: `${(pt.x / 1200) * 100}%`, top: `${(pt.y / 540) * 100}%` }}
-            transition={{ type: "spring", stiffness: 120, damping: 20 }}
-          >
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={active}
-                initial={{ opacity: 0, x: pt.x > 600 ? 10 : -10, scale: 0.95 }}
-                animate={{ opacity: 1, x: 0, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.97 }}
-                transition={{ duration: 0.3 }}
-                style={{ y: "-50%" }}
-                className={`absolute top-0 w-56 rounded-xl bg-ink p-3 text-white shadow-2xl shadow-ink/30 ${pt.x > 600 ? "right-[34px]" : "left-[34px]"}`}
-              >
-                <div className="flex items-center justify-between">
-                  <span className="font-mono text-xs text-signal-400">{step.doc}</span>
-                  <span className="label text-[9px] text-white/45">{step.module}</span>
-                </div>
-                <div className="mt-1 text-xs leading-snug text-white/75">{step.detail}</div>
-              </motion.div>
-            </AnimatePresence>
-          </motion.div>
         </div>
-        <div className="mx-auto mt-10 flex items-center gap-3 font-mono text-xs text-ink/50">
-          <span>Scroll</span>
-          <div className="h-px w-40 overflow-hidden bg-paper-line">
-            <motion.div className="h-full origin-left bg-signal-500" style={{ scaleX: progress }} />
+
+        {/* The active step, in one fixed place under the drawing, so the
+            number, name and document always read together. */}
+        <div className="mx-auto mt-8 w-full max-w-[640px]">
+          <div className="relative overflow-hidden rounded-2xl bg-ink px-6 py-4 text-white shadow-2xl shadow-ink/25">
+              <motion.div
+                key={active} /* always the current step: no exit queue to fall behind on fast scrolls */
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.28 }}
+                className="flex items-center gap-5"
+              >
+                <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-signal-500 font-mono text-base font-semibold">
+                  {String(active + 1).padStart(2, "0")}
+                </span>
+                <div className="min-w-0 flex-1">
+                  <div className="flex flex-wrap items-baseline gap-x-3">
+                    <span className="font-display text-lg font-semibold">{step.step}</span>
+                    <span className="label text-[9px] text-white/45">{step.module}</span>
+                  </div>
+                  <div className="mt-0.5 text-sm text-white/70">{step.detail}</div>
+                </div>
+                <span className="shrink-0 rounded-lg border border-white/15 px-2.5 py-1 font-mono text-xs text-signal-400">{step.doc}</span>
+              </motion.div>
+            <div className="absolute inset-x-0 bottom-0 h-0.5 bg-white/10">
+              <motion.div className="h-full origin-left bg-signal-500" style={{ scaleX: progress }} />
+            </div>
           </div>
-          <span>
-            {String(active + 1).padStart(2, "0")} / {flow.length}
-          </span>
+          <div className="mt-3 text-center font-mono text-xs text-ink/45">
+            Step {active + 1} of {flow.length} · keep scrolling
+          </div>
         </div>
       </div>
     </div>
@@ -145,11 +145,52 @@ function FlowList() {
   );
 }
 
+const SECTORS = ["Manufacture", "Trading", "Wholesale & distribution", "Engineering"];
+
+/** Who makes NexaLink - wording from the EDAC brochure. */
+function AboutEdac() {
+  const l = site.logos.edac;
+  return (
+    <Reveal>
+      <div className="flex flex-col gap-6 rounded-3xl border border-paper-line bg-white/70 p-6 shadow-[0_20px_50px_-35px_rgba(13,16,21,0.35)] sm:flex-row sm:items-center sm:gap-8 sm:p-8">
+        <div className="flex shrink-0 items-center gap-4">
+          <span className="grid h-20 w-20 place-items-center rounded-2xl border border-paper-line bg-white p-2.5">
+            <Image src={l.src} alt={`${site.founder.legalName} logo`} width={l.width} height={l.height} className="h-full w-auto object-contain" />
+          </span>
+          <div className="sm:hidden">
+            <div className="label text-[10px] text-ink/45">A product of</div>
+            <div className="font-display text-lg font-semibold">{site.founder.legalName}</div>
+          </div>
+        </div>
+        <div className="min-w-0">
+          <div className="hidden items-baseline gap-3 sm:flex">
+            <span className="label text-[10px] text-ink/45">A product of</span>
+            <span className="font-display text-lg font-semibold">{site.founder.legalName}</span>
+          </div>
+          <p className="mt-2 max-w-3xl leading-relaxed text-ink/70">
+            {site.founder.legalName} builds NexaLink, an ERP that connects sales, purchase, stores, production, quality and accounts on one live
+            platform, so every department works from the same facts. Standard modules can be tailored to your business, and NexaLink integrates
+            with third-party software that supports it.
+          </p>
+          <ul className="mt-4 flex flex-wrap gap-2">
+            {SECTORS.map((x) => (
+              <li key={x} className="rounded-full border border-paper-line bg-paper px-3 py-1 text-xs font-medium text-ink/70">
+                {x}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </Reveal>
+  );
+}
+
 export function Flow() {
   return (
     <section id="flow" className="sheet z-10 bg-paper pb-16 pt-20 sm:pt-28">
       <div className="container-content">
-        <div className="grid gap-6 lg:grid-cols-[1fr_1fr] lg:items-end">
+        <AboutEdac />
+        <div className="mt-20 grid gap-6 lg:grid-cols-[1fr_1fr] lg:items-end">
           <div>
             <Reveal>
               <span className="label text-signal-600">01 · One record, every department</span>

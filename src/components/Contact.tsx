@@ -3,25 +3,39 @@ import { Icon } from "./Icons";
 import { Reveal } from "./Reveal";
 import { Logo } from "./Nav";
 
-function Row({ label, value, href }: { label: string; value: string; href?: string }) {
+type Item = { value: string; href?: string; external?: boolean };
+
+function Row({ label, items }: { label: string; items: Item[] }) {
   return (
     <div className="flex flex-col gap-1 border-t border-white/10 py-5 sm:flex-row sm:items-baseline sm:justify-between">
       <span className="label text-white/40">{label}</span>
-      {href ? (
-        <a href={href} className="text-lg text-white transition-colors hover:text-signal-400 sm:text-xl">
-          {value}
-        </a>
-      ) : (
-        <span className="text-lg text-white/80 sm:text-xl">{value}</span>
-      )}
+      <span className="flex flex-col gap-1 sm:items-end">
+        {items.map((it) =>
+          it.href ? (
+            <a
+              key={it.value}
+              href={it.href}
+              {...(it.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+              className="text-lg text-white transition-colors hover:text-signal-400 sm:text-xl"
+            >
+              {it.value}
+            </a>
+          ) : (
+            <span key={it.value} className="text-lg text-white/80 sm:text-xl">
+              {it.value}
+            </span>
+          )
+        )}
+      </span>
     </div>
   );
 }
 
 export function Contact() {
-  const email = field(site.contact.email);
-  const phone = field(site.contact.phone);
+  const emails = site.contact.emails.map(field).filter((f) => !f.pending).map((f) => f.value);
+  const phones = site.contact.phones.map(field).filter((f) => !f.pending).map((f) => f.value);
   const address = field(site.contact.address);
+  const website = field(site.contact.website);
   const socials = site.contact.socials.map((s) => ({ label: s.label, ...field(s.href) })).filter((s) => !s.pending).map((s) => ({ label: s.label, href: s.value }));
 
   return (
@@ -45,8 +59,8 @@ export function Contact() {
             </Reveal>
             <Reveal delay={0.18}>
               <div className="mt-9 flex flex-wrap gap-3">
-                {!email.pending && (
-                  <a href={`mailto:${email.value}?subject=NexaLink%20ERP%20demo`} className="btn-signal">
+                {emails.length > 0 && (
+                  <a href={`mailto:${emails[0]}?subject=NexaLink%20ERP%20demo`} className="btn-signal">
                     <Icon name="mail" className="h-4 w-4" />
                     Request a demo
                   </a>
@@ -61,10 +75,11 @@ export function Contact() {
           <Reveal delay={0.15}>
             <div className="lg:pt-14">
               {/* Placeholder ("TODO:") values in src/config/site.ts are never shown. */}
-              {!email.pending && <Row label="E-mail" value={email.value} href={`mailto:${email.value}`} />}
-              {!phone.pending && <Row label="Phone" value={phone.value} href={`tel:${phone.value.replace(/\s+/g, "")}`} />}
-              {!address.pending && <Row label="Office" value={address.value} />}
-              <Row label="Hours" value={site.contact.hours} />
+              {emails.length > 0 && <Row label="E-mail" items={emails.map((e) => ({ value: e, href: `mailto:${e}` }))} />}
+              {phones.length > 0 && <Row label="Phone" items={phones.map((p) => ({ value: p, href: `tel:${p.replace(/\s+/g, "")}` }))} />}
+              {!website.pending && <Row label="Web" items={[{ value: website.value.replace(/^https?:\/\//, ""), href: website.value, external: true }]} />}
+              {!address.pending && <Row label="Office" items={[{ value: address.value }]} />}
+              <Row label="Hours" items={[{ value: site.contact.hours }]} />
               {socials.length > 0 && (
                 <div className="flex flex-wrap gap-2 border-t border-white/10 pt-5">
                   {socials.map((s) => (

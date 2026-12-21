@@ -37,7 +37,7 @@ npm run start
 | Company / product name, tagline, canonical URL | `src/config/site.ts` |
 | Modules, the 12-step flow, "What's new" updates, In-action steps, platform points, stats | `src/config/content.ts` |
 | Animated product scenes (demo data) | `src/components/scenes.tsx` |
-| Brochure layout | `src/app/brochure/page.tsx` |
+| Logos (NexaLink, EDAC) | `public/images/`, sizes in `src/config/site.ts` (`logos`) |
 | SEO metadata, Open Graph, keywords | `src/app/layout.tsx` |
 | Structured data (JSON-LD) | `src/components/JsonLd.tsx` |
 | Colours, fonts, animations | `tailwind.config.ts`, `src/app/globals.css` |
@@ -46,25 +46,20 @@ npm run start
 ### Before going live — checklist
 
 1. Fill in all `TODO:` values in `src/config/site.ts` (contact info + real domain in `url`).
-   Values still marked `TODO:` are hidden on the page and in the brochure, so nothing fake is shown.
+   Values still marked `TODO:` are hidden on the page, so nothing fake is shown.
 2. Confirm `site.url` is the final production domain — it drives canonical URLs, `sitemap.xml` and `robots.txt`.
-3. Regenerate the brochure (below) after changing contact details or content.
+3. Keep `public/brochure/` (PDF + page previews) up to date (below).
 4. `npm run build` should pass with no errors.
 
 ---
 
 ## Brochure (downloadable PDF)
 
-The brochure is a print-styled page at `/brochure` built from the same content as the site.
-`npm run brochure` prints it with Microsoft Edge (or Chrome) to
-`public/brochure/NexaLink-ERP-Brochure.pdf`, which the site's download buttons serve.
-
-```bash
-npm run dev          # in one terminal
-npm run brochure     # in another (BROCHURE_URL=... if not http://localhost:3000/brochure)
-```
-
-The `/brochure` page itself is marked noindex and kept out of search engines; the PDF is not.
+The download buttons serve `public/brochure/NexaLink-Brochure.pdf`. The preview pages shown in the
+brochure section are `public/brochure/page-1.webp` ... `page-4.webp`, rendered from that PDF.
+When the brochure changes, replace the PDF and re-render the page images (for example with PyMuPDF:
+`page.get_pixmap(dpi=110)` saved as WebP), and update `brochure` in `src/config/site.ts` if the
+file name or page count changes.
 
 ---
 
@@ -91,7 +86,6 @@ src/
     robots.ts
     icon.svg          # favicon
     opengraph-image.tsx  # link-preview image
-    brochure/page.tsx    # printable A4 brochure (source of the PDF)
   components/
     SmoothScroll.tsx  # Lenis smooth scrolling + scroll progress bar
     Reveal.tsx        # fade/rise reveal, word-by-word headlines, count-up numbers
@@ -102,10 +96,9 @@ src/
   config/
     site.ts           # contact + identity (EDIT THIS)
     content.ts        # marketing copy + module data (EDIT THIS)
-scripts/
-  make-brochure.mjs   # prints /brochure to PDF with Edge
 public/
-  brochure/           # NexaLink-ERP-Brochure.pdf
+  brochure/           # NexaLink-Brochure.pdf + page previews
+  images/             # nexalink-logo.png, edac-logo.jpg
   site.webmanifest
 ```
 

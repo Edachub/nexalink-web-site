@@ -12,8 +12,11 @@ export function JsonLd() {
       {
         "@type": "Organization",
         "@id": `${site.url}/#organization`,
-        name: site.company,
+        name: site.founder.legalName,
         url: site.url,
+        logo: `${site.url}${site.logos.edac.src}`,
+        email: site.contact.emails[0],
+        telephone: site.contact.phones,
         description: site.founder.blurb,
       },
       {
