@@ -2,7 +2,7 @@
 
 A single-page, SEO-friendly marketing site for **NexaLink ERP**, built by **EDAC Multitech**.
 
-Built with **Next.js 14 (App Router)**, **TypeScript**, **Tailwind CSS**, **Framer Motion** and **Lenis** (smooth scrolling).
+Built with **Next.js 16 (App Router)**, **React 19**, **TypeScript**, **Tailwind CSS**, **Framer Motion** and **Lenis** (smooth scrolling).
 
 The product screens on the page are not screenshots: they are small animated scenes drawn in code
 (`src/components/scenes.tsx`) with made-up demo data, so no images are needed and no real customer
@@ -12,6 +12,8 @@ data can appear. They only animate while on screen, and everything stays readabl
 ---
 
 ## Quick start
+
+Needs Node.js 20.9 or newer.
 
 ```bash
 npm install
@@ -49,7 +51,7 @@ npm run start
    Values still marked `TODO:` are hidden on the page, so nothing fake is shown.
 2. Confirm `site.url` is the final production domain — it drives canonical URLs, `sitemap.xml` and `robots.txt`.
 3. Keep `public/brochure/` (PDF + page previews) up to date (below).
-4. `npm run build` should pass with no errors.
+4. `npm run build` and `npm run lint` (ESLint 9, `eslint.config.mjs`) should pass with no errors.
 
 ---
 

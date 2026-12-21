@@ -6,7 +6,7 @@
  * Each scene only animates while it is on screen.
  */
 
-import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from "react";
+import { createContext, useContext, useEffect, useRef, useState, type ReactElement, type ReactNode } from "react";
 import { AnimatePresence, motion, useInView, useReducedMotion } from "framer-motion";
 import type { SceneName } from "@/config/content";
 
@@ -20,7 +20,7 @@ const EASE = [0.22, 1, 0.36, 1] as const;
 export const FixedLayout = createContext(false);
 
 /** A counter that ticks every `ms` while the element is on screen. */
-function useTick(ms: number): [React.RefObject<HTMLDivElement>, number] {
+function useTick(ms: number): [React.RefObject<HTMLDivElement | null>, number] {
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { amount: 0.2 });
   const reduce = useReducedMotion();
@@ -624,7 +624,7 @@ function Trace() {
   );
 }
 
-const SCENES: Record<SceneName, () => JSX.Element> = {
+const SCENES: Record<SceneName, () => ReactElement> = {
   orders: Orders,
   engineering: Engineering,
   shopfloor: ShopFloor,
